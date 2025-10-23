@@ -39,18 +39,18 @@ services:
   nginx:
     build: ./nginx
     ports:
-      - "80:80"
+      - "81:80"
     depends_on:
       - create
       - read
       - update
       - delete
 
-frontend:
-  build:
-    context: ./frontend
-  container_name: frontend
-  restart: always
+  frontend:
+    build:
+      context: ./frontend
+    container_name: frontend
+    restart: always
 
 
 volumes:

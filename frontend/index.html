@@ -3,17 +3,19 @@
 <head>
   <title>FastAPI CRUD Frontend</title>
   <style>
-    body { font-family: sans-serif; margin: 2rem; }
+    body { font-family: sans-serif;
+ margin: 2rem; }
     h2 { margin-top: 2rem; }
-    form { margin-bottom: 1rem; }
+    form { margin-bottom: 1rem;
+ }
     input, button { margin: 0.3rem; padding: 0.5rem; }
-    pre { background: #f4f4f4; padding: 1rem; border: 1px solid #ccc; }
+    pre { background: #f4f4f4;
+ padding: 1rem; border: 1px solid #ccc; }
   </style>
 </head>
 <body>
   <h1>FastAPI CRUD Interface</h1>
 
-  <!-- CREATE -->
   <h2>Create User</h2>
   <form id="createForm">
     <input type="text" id="createName" placeholder="Name" required />
@@ -21,25 +23,23 @@
     <button type="submit">Create</button>
   </form>
 
-  <!-- READ -->
   <h2>Read User</h2>
   <form id="readForm">
-    <input type="text" id="readEmail" placeholder="Email" required />
+    <input type="number" id="readId" placeholder="User ID" required />
     <button type="submit">Read</button>
   </form>
 
-  <!-- UPDATE -->
   <h2>Update User</h2>
   <form id="updateForm">
-    <input type="text" id="updateEmail" placeholder="Email" required />
+    <input type="number" id="updateId" placeholder="User ID" required />
     <input type="text" id="updateName" placeholder="New Name" required />
+    <input type="email" id="updateEmail" placeholder="New Email" required />
     <button type="submit">Update</button>
   </form>
 
-  <!-- DELETE -->
   <h2>Delete User</h2>
   <form id="deleteForm">
-    <input type="text" id="deleteEmail" placeholder="Email" required />
+    <input type="number" id="deleteId" placeholder="User ID" required />
     <button type="submit">Delete</button>
   </form>
 
@@ -48,7 +48,6 @@
 
   <script>
     const responseBox = document.getElementById('response');
-
     async function callAPI(url, method, body = null) {
       const res = await fetch(url, {
         method,
@@ -59,6 +58,7 @@
       responseBox.textContent = JSON.stringify(data, null, 2);
     }
 
+    // CREATE (No change needed)
     document.getElementById('createForm').addEventListener('submit', e => {
       e.preventDefault();
       callAPI('/create/', 'POST', {
@@ -67,24 +67,29 @@
       });
     });
 
+    // READ (FIXED: Uses ID in path)
     document.getElementById('readForm').addEventListener('submit', e => {
       e.preventDefault();
-      callAPI('/read/?email=' + document.getElementById('readEmail').value, 'GET');
+      const userId = document.getElementById('readId').value;
+      callAPI(`/read/${userId}`, 'GET');
     });
 
+    // UPDATE (FIXED: Uses ID in path, sends name and email in body)
     document.getElementById('updateForm').addEventListener('submit', e => {
       e.preventDefault();
-      callAPI('/update/', 'PUT', {
-        email: document.getElementById('updateEmail').value,
-        name: document.getElementById('updateName').value
+      const userId = document.getElementById('updateId').value;
+      callAPI(`/update/${userId}`, 'PUT', {
+        name: document.getElementById('updateName').value,
+        email: document.getElementById('updateEmail').value
       });
     });
 
+    // DELETE (FIXED: Uses ID in path)
     document.getElementById('deleteForm').addEventListener('submit', e => {
       e.preventDefault();
-      callAPI('/delete/?email=' + document.getElementById('deleteEmail').value, 'DELETE');
+      const userId = document.getElementById('deleteId').value;
+      callAPI(`/delete/${userId}`, 'DELETE');
     });
   </script>
 </body>
 </html>
-
